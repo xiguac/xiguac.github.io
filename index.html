@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>xiguac · GitHub 开源项目简介</title>
-  <meta name="description" content="xiguac 的 GitHub 公开项目汇总：WiredResign、AtomAssistant、CETVerify、simpleuniversity 等开源仓库。">
+  <meta name="description" content="xiguac 的 GitHub 公开原创项目汇总，打开页面时实时从 GitHub 拉取公开非 Fork 仓库。">
   <link rel="icon" type="image/svg+xml" href="statics/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -150,12 +150,12 @@
       color: var(--navy);
     }
     .card .src {
-      margin-top: auto;
       padding-top: 0.9em;
       border-top: 2px solid var(--bd);
       font-size: var(--fs-src);
       color: var(--muted);
-      margin-top: 1.1em;
+      margin-top: auto;
+      padding-top: 0.9em;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -232,28 +232,28 @@
     <div class="deco b"></div>
     <div class="tagrow">
       <span class="tag">GITHUB</span>
-      <span class="subctx">github.com/xiguac · 公开开源仓库索引</span>
+      <span id="sync-status" class="subctx">github.com/xiguac · 仅展示公开原创项目（排除 Fork 与参与仓库）</span>
     </div>
     <h1>xiguac 的<span class="hl">开源项目</span></h1>
 
     <div class="cards">
       <article class="card c-sky">
         <span class="pill">活跃仓库</span>
-        <div class="num">5</div>
-        <p>覆盖 iOS 侧载工具、任务助手、证书核验与前端精简项目。</p>
-        <div class="src"><span>非 Fork 公开项目</span><span>github.com/xiguac</span></div>
+        <div id="active-count" class="num">5</div>
+        <p>仅统计名下公开且非 Fork、未归档的原创项目。</p>
+        <div class="src"><span>实时同步自 GitHub</span><span>github.com/xiguac</span></div>
       </article>
       <article class="card c-mint">
-        <span class="pill">技术栈</span>
-        <div class="num">5</div>
-        <p>主要使用 Rust、Go、Dart、TypeScript 与 JavaScript 构建。</p>
-        <div class="src"><span>多平台工具链</span><span>源码公开</span></div>
+        <span class="pill">主要语言</span>
+        <div id="lang-count" class="num">5</div>
+        <p id="lang-summary">涵盖 Rust、Go、Dart、TypeScript 与 JavaScript。</p>
+        <div class="src"><span>按仓库主语言统计</span><span>源码公开</span></div>
       </article>
       <article class="card c-peach">
-        <span class="pill">归档项目</span>
-        <div class="num">10</div>
-        <p>历史归档仓库 HuluxiaTools（PHP）在 GitHub 累计获得 10 Stars。</p>
-        <div class="src"><span>只读归档保留</span><span>HuluxiaTools</span></div>
+        <span class="pill">累计 Stars</span>
+        <div id="star-count" class="num">10</div>
+        <p>所有公开原创仓库（含归档项目）在 GitHub 获得的 Star 总数。</p>
+        <div class="src"><span>不含 Fork 仓库</span><span>实时统计</span></div>
       </article>
     </div>
   </section>
@@ -263,50 +263,50 @@
     <div class="deco c"></div>
     <div class="tagrow">
       <span class="tag">项目简介</span>
-      <span class="subctx">点击卡片直达对应 GitHub 仓库</span>
+      <span class="subctx">仅展示公开原创项目，点击卡片直达 GitHub 仓库</span>
     </div>
     <h2>活跃开源项目</h2>
 
-    <div class="cards">
+    <div id="active-projects" class="cards">
       <a class="card c-peach" href="https://github.com/xiguac/WiredResign" target="_blank" rel="noopener">
         <span class="pill">Rust</span>
         <h3>WiredResign</h3>
-        <p>开源的 iOS 侧载工具，支持通过 USB 或 Wi-Fi 安装 IPA 文件，并在后台自动完成应用重签名。</p>
-        <div class="src"><span>xiguac/WiredResign</span><span>查看源码</span></div>
+        <p>An open-source iOS sideloading tool for installing IPA files over USB or Wi-Fi, with automatic background app resigning.</p>
+        <div class="src"><span>xiguac/WiredResign</span><span>0 Stars</span></div>
       </a>
 
       <a class="card c-sky" href="https://github.com/xiguac/AtomAssistant" target="_blank" rel="noopener">
         <span class="pill">Go</span>
         <h3>AtomAssistant</h3>
-        <p>原子任务助手，支持多消息渠道接入与本地任务自动化编排。</p>
-        <div class="src"><span>xiguac/AtomAssistant</span><span>查看源码</span></div>
+        <p>原子任务助手</p>
+        <div class="src"><span>xiguac/AtomAssistant</span><span>0 Stars</span></div>
       </a>
 
       <a class="card c-mint" href="https://github.com/xiguac/CETVerify" target="_blank" rel="noopener">
         <span class="pill">Dart</span>
         <h3>CETVerify</h3>
-        <p>对接官方接口的 CET 证书核验程序，支持读取 CET4/CET6 电子证书二维码并完成核验。</p>
-        <div class="src"><span>xiguac/CETVerify</span><span>查看源码</span></div>
+        <p>对接官方接口的CET证书核验程序</p>
+        <div class="src"><span>xiguac/CETVerify</span><span>0 Stars</span></div>
       </a>
 
       <a class="card c-yellow" href="https://github.com/xiguac/simpleuniversity" target="_blank" rel="noopener">
         <span class="pill">JavaScript</span>
         <h3>simpleuniversity</h3>
-        <p>精简版 PU 口袋校园，去除广告并优化界面，保留日常所需的必要功能。</p>
-        <div class="src"><span>xiguac/simpleuniversity</span><span>查看源码</span></div>
+        <p>精简版pu口袋校园，去除广告，优化ui，保留必要功能</p>
+        <div class="src"><span>xiguac/simpleuniversity</span><span>0 Stars</span></div>
       </a>
 
       <a class="card c-lilac" href="https://github.com/xiguac/DJI-Baiwang-IG832" target="_blank" rel="noopener">
         <span class="pill">TypeScript</span>
         <h3>DJI-Baiwang-IG832</h3>
-        <p>基于 TypeScript 的公开代码仓库，源码托管于 GitHub。</p>
-        <div class="src"><span>xiguac/DJI-Baiwang-IG832</span><span>查看源码</span></div>
+        <p>公开原创仓库，点击查看源码详情。</p>
+        <div class="src"><span>xiguac/DJI-Baiwang-IG832</span><span>0 Stars</span></div>
       </a>
     </div>
 
-    <a class="takeaway" href="https://github.com/xiguac" target="_blank" rel="noopener">
-      <span>所有开源项目源码与更新动态均集中托管于 GitHub</span>
-      <span class="pill">前往 github.com/xiguac</span>
+    <a class="takeaway" href="https://github.com/xiguac?tab=repositories&type=source" target="_blank" rel="noopener">
+      <span>打开页面时自动从 GitHub API 实时拉取公开原创仓库</span>
+      <span class="pill">查看全部原创仓库</span>
     </a>
   </section>
 
@@ -315,28 +315,140 @@
     <div class="deco b"></div>
     <div class="tagrow">
       <span class="tag">归档与入口</span>
-      <span class="subctx">历史归档项目与仓库索引</span>
+      <span class="subctx">历史归档原创项目与仓库索引</span>
     </div>
     <h2>归档仓库与主页入口</h2>
 
-    <div class="list">
+    <div id="archived-list" class="list">
       <a class="item c-mint" href="https://github.com/xiguac/HuluxiaTools" target="_blank" rel="noopener">
         <div class="n">01</div>
         <div>
           <h3>HuluxiaTools · PHP（已归档 · 10 Stars）</h3>
-          <p>葫芦侠 3 楼小工具，当前已归档为只读状态，源码保留于 GitHub。</p>
+          <p>葫芦侠3楼小工具</p>
         </div>
       </a>
 
-      <a class="item c-sky" href="https://github.com/xiguac?tab=repositories" target="_blank" rel="noopener">
+      <a class="item c-sky" href="https://github.com/xiguac?tab=repositories&type=source" target="_blank" rel="noopener">
         <div class="n">02</div>
         <div>
-          <h3>全部公开仓库列表</h3>
-          <p>访问 https://github.com/xiguac?tab=repositories 查看完整仓库、分支与提交记录。</p>
+          <h3>全部公开原创仓库</h3>
+          <p>访问 https://github.com/xiguac?tab=repositories&type=source 查看全部公开非 Fork 仓库。</p>
         </div>
       </a>
     </div>
   </section>
 
+  <script>
+    (function () {
+      var OWNER = "xiguac";
+      var CARD_STYLES = ["c-peach", "c-sky", "c-mint", "c-yellow", "c-lilac"];
+
+      function el(tag, cls, text) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function renderActiveCards(repos) {
+        var grid = document.getElementById("active-projects");
+        if (!grid) return;
+        grid.innerHTML = "";
+        repos.forEach(function (repo, idx) {
+          var card = el("a", "card " + CARD_STYLES[idx % CARD_STYLES.length]);
+          card.href = repo.html_url;
+          card.target = "_blank";
+          card.rel = "noopener";
+
+          var lang = repo.language || "Repository";
+          card.appendChild(el("span", "pill", lang));
+          card.appendChild(el("h3", "", repo.name));
+          card.appendChild(el("p", "", repo.description || "公开原创仓库，点击查看源码详情。"));
+
+          var src = el("div", "src");
+          src.appendChild(el("span", "", repo.full_name));
+          src.appendChild(el("span", "", (repo.stargazers_count || 0) + " Stars"));
+          card.appendChild(src);
+
+          grid.appendChild(card);
+        });
+      }
+
+      function renderArchivedList(archivedRepos) {
+        var list = document.getElementById("archived-list");
+        if (!list) return;
+        list.innerHTML = "";
+        archivedRepos.forEach(function (repo, idx) {
+          var item = el("a", "item " + (idx % 2 === 0 ? "c-mint" : "c-peach"));
+          item.href = repo.html_url;
+          item.target = "_blank";
+          item.rel = "noopener";
+
+          var num = String(idx + 1).padStart(2, "0");
+          item.appendChild(el("div", "n", num));
+
+          var info = el("div");
+          var lang = repo.language ? " · " + repo.language : "";
+          info.appendChild(el("h3", "", repo.name + lang + "（已归档 · " + (repo.stargazers_count || 0) + " Stars）"));
+          info.appendChild(el("p", "", repo.description || "已归档的公开原创仓库。"));
+          item.appendChild(info);
+
+          list.appendChild(item);
+        });
+
+        var entry = el("a", "item c-sky");
+        entry.href = "https://github.com/" + OWNER + "?tab=repositories&type=source";
+        entry.target = "_blank";
+        entry.rel = "noopener";
+        entry.appendChild(el("div", "n", String(archivedRepos.length + 1).padStart(2, "0")));
+        var entryInfo = el("div");
+        entryInfo.appendChild(el("h3", "", "全部公开原创仓库"));
+        entryInfo.appendChild(el("p", "", "访问 https://github.com/" + OWNER + "?tab=repositories&type=source 查看全部公开非 Fork 仓库。"));
+        entry.appendChild(entryInfo);
+        list.appendChild(entry);
+      }
+
+      fetch("https://api.github.com/users/" + OWNER + "/repos?type=owner&per_page=100&sort=updated", {
+        headers: { "Accept": "application/vnd.github+json" }
+      })
+        .then(function (res) {
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          if (!Array.isArray(data)) return;
+          var ownPublic = data.filter(function (r) {
+            return !r.fork && !r.private && r.owner && r.owner.login.toLowerCase() === OWNER && r.name !== OWNER + ".github.io";
+          });
+          var active = ownPublic.filter(function (r) { return !r.archived; });
+          var archived = ownPublic.filter(function (r) { return r.archived; });
+
+          var langs = [];
+          var totalStars = 0;
+          ownPublic.forEach(function (r) {
+            totalStars += (r.stargazers_count || 0);
+            if (r.language && langs.indexOf(r.language) === -1) langs.push(r.language);
+          });
+
+          var activeCountEl = document.getElementById("active-count");
+          var langCountEl = document.getElementById("lang-count");
+          var langSummaryEl = document.getElementById("lang-summary");
+          var starCountEl = document.getElementById("star-count");
+          var syncEl = document.getElementById("sync-status");
+
+          if (activeCountEl) activeCountEl.textContent = String(active.length);
+          if (langCountEl) langCountEl.textContent = String(langs.length);
+          if (langSummaryEl && langs.length > 0) langSummaryEl.textContent = "涵盖 " + langs.join("、") + "。";
+          if (starCountEl) starCountEl.textContent = String(totalStars);
+          if (syncEl) syncEl.textContent = "github.com/" + OWNER + " · 已实时同步公开原创项目（排除 Fork 与参与仓库）";
+
+          renderActiveCards(active);
+          renderArchivedList(archived);
+        })
+        .catch(function () {
+          // Keep static fallback cards when GitHub API is unavailable or rate-limited.
+        });
+    })();
+  </script>
 </body>
 </html>

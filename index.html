@@ -56,7 +56,6 @@
 
     .lead-coral  { --lead: var(--coral);  --lead-text: var(--white); }
     .lead-cobalt { --lead: var(--cobalt); --lead-text: var(--white); }
-    .lead-teal   { --lead: var(--teal);   --lead-text: var(--white); }
 
     .sec {
       position: relative;
@@ -155,7 +154,6 @@
       font-size: var(--fs-src);
       color: var(--muted);
       margin-top: auto;
-      padding-top: 0.9em;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -167,37 +165,6 @@
     .c-peach  { --bg: var(--peach);  --bd: var(--b-peach); --ac: var(--coral); }
     .c-yellow { --bg: var(--pale-y); --bd: var(--sun);     --ac: var(--sun);   --ac-text: var(--navy); }
     .c-lilac  { --bg: var(--pale-l); --bd: var(--b-lilac); --ac: var(--lilac); --ac-text: var(--navy); }
-
-    .list {
-      display: grid;
-      gap: 16px;
-      margin-top: clamp(24px, 2.8vw, 48px);
-    }
-    .item {
-      display: grid;
-      grid-template-columns: auto 1fr;
-      gap: clamp(14px, 1.6vw, 28px);
-      align-items: center;
-      padding: clamp(16px, 1.5vw, 28px);
-      border-radius: var(--r);
-      border: 3px solid var(--bd);
-      background: var(--bg);
-      transition: transform 0.15s ease;
-    }
-    a.item:hover { transform: translateY(-2px); }
-    .item .n {
-      width: clamp(46px, 3.8vw, 72px);
-      aspect-ratio: 1;
-      border-radius: 50%;
-      background: var(--ac);
-      color: var(--ac-text, var(--white));
-      display: grid;
-      place-items: center;
-      font-weight: 900;
-      font-size: clamp(20px, 1.9vw, 34px);
-    }
-    .item h3 { font-size: clamp(22px, 2vw, 36px); }
-    .item p { margin: 0.25em 0 0; color: var(--muted); }
 
     .takeaway {
       margin-top: clamp(24px, 2.8vw, 48px);
@@ -238,22 +205,19 @@
 
     <div class="cards">
       <article class="card c-sky">
-        <span class="pill">活跃仓库</span>
-        <div id="active-count" class="num">5</div>
-        <p>仅统计名下公开且非 Fork、未归档的原创项目。</p>
-        <div class="src"><span>实时同步自 GitHub</span><span>github.com/xiguac</span></div>
+        <span class="pill">公开项目</span>
+        <div id="active-count" class="num">6</div>
+        <p>仅统计名下公开且非 Fork 的原创项目。</p>
       </article>
       <article class="card c-mint">
         <span class="pill">主要语言</span>
-        <div id="lang-count" class="num">5</div>
-        <p id="lang-summary">涵盖 Rust、Go、Dart、TypeScript 与 JavaScript。</p>
-        <div class="src"><span>按仓库主语言统计</span><span>源码公开</span></div>
+        <div id="lang-count" class="num">6</div>
+        <p id="lang-summary">涵盖 Rust、Go、Dart、TypeScript、JavaScript 与 PHP。</p>
       </article>
       <article class="card c-peach">
         <span class="pill">累计 Stars</span>
         <div id="star-count" class="num">10</div>
-        <p>所有公开原创仓库（含归档项目）在 GitHub 获得的 Star 总数。</p>
-        <div class="src"><span>不含 Fork 仓库</span><span>实时统计</span></div>
+        <p>所有公开原创仓库在 GitHub 获得的 Star 总数。</p>
       </article>
     </div>
   </section>
@@ -261,11 +225,7 @@
   <section id="projects" class="sec lead-cobalt">
     <div class="deco a"></div>
     <div class="deco c"></div>
-    <div class="tagrow">
-      <span class="tag">项目简介</span>
-      <span class="subctx">仅展示公开原创项目，点击卡片直达 GitHub 仓库</span>
-    </div>
-    <h2>活跃开源项目</h2>
+    <h2>开源项目</h2>
 
     <div id="active-projects" class="cards">
       <a class="card c-peach" href="https://github.com/xiguac/WiredResign" target="_blank" rel="noopener">
@@ -302,40 +262,19 @@
         <p>公开原创仓库，点击查看源码详情。</p>
         <div class="src"><span>xiguac/DJI-Baiwang-IG832</span><span>0 Stars</span></div>
       </a>
+
+      <a class="card c-mint" href="https://github.com/xiguac/HuluxiaTools" target="_blank" rel="noopener">
+        <span class="pill">PHP</span>
+        <h3>HuluxiaTools</h3>
+        <p>葫芦侠3楼小工具</p>
+        <div class="src"><span>xiguac/HuluxiaTools</span><span>10 Stars</span></div>
+      </a>
     </div>
 
     <a class="takeaway" href="https://github.com/xiguac?tab=repositories&type=source" target="_blank" rel="noopener">
       <span>打开页面时自动从 GitHub API 实时拉取公开原创仓库</span>
       <span class="pill">查看全部原创仓库</span>
     </a>
-  </section>
-
-  <section id="archive" class="sec lead-teal">
-    <div class="deco a"></div>
-    <div class="deco b"></div>
-    <div class="tagrow">
-      <span class="tag">归档与入口</span>
-      <span class="subctx">历史归档原创项目与仓库索引</span>
-    </div>
-    <h2>归档仓库与主页入口</h2>
-
-    <div id="archived-list" class="list">
-      <a class="item c-mint" href="https://github.com/xiguac/HuluxiaTools" target="_blank" rel="noopener">
-        <div class="n">01</div>
-        <div>
-          <h3>HuluxiaTools · PHP（已归档 · 10 Stars）</h3>
-          <p>葫芦侠3楼小工具</p>
-        </div>
-      </a>
-
-      <a class="item c-sky" href="https://github.com/xiguac?tab=repositories&type=source" target="_blank" rel="noopener">
-        <div class="n">02</div>
-        <div>
-          <h3>全部公开原创仓库</h3>
-          <p>访问 https://github.com/xiguac?tab=repositories&type=source 查看全部公开非 Fork 仓库。</p>
-        </div>
-      </a>
-    </div>
   </section>
 
   <script>
@@ -350,7 +289,7 @@
         return node;
       }
 
-      function renderActiveCards(repos) {
+      function renderCards(repos) {
         var grid = document.getElementById("active-projects");
         if (!grid) return;
         grid.innerHTML = "";
@@ -374,40 +313,6 @@
         });
       }
 
-      function renderArchivedList(archivedRepos) {
-        var list = document.getElementById("archived-list");
-        if (!list) return;
-        list.innerHTML = "";
-        archivedRepos.forEach(function (repo, idx) {
-          var item = el("a", "item " + (idx % 2 === 0 ? "c-mint" : "c-peach"));
-          item.href = repo.html_url;
-          item.target = "_blank";
-          item.rel = "noopener";
-
-          var num = String(idx + 1).padStart(2, "0");
-          item.appendChild(el("div", "n", num));
-
-          var info = el("div");
-          var lang = repo.language ? " · " + repo.language : "";
-          info.appendChild(el("h3", "", repo.name + lang + "（已归档 · " + (repo.stargazers_count || 0) + " Stars）"));
-          info.appendChild(el("p", "", repo.description || "已归档的公开原创仓库。"));
-          item.appendChild(info);
-
-          list.appendChild(item);
-        });
-
-        var entry = el("a", "item c-sky");
-        entry.href = "https://github.com/" + OWNER + "?tab=repositories&type=source";
-        entry.target = "_blank";
-        entry.rel = "noopener";
-        entry.appendChild(el("div", "n", String(archivedRepos.length + 1).padStart(2, "0")));
-        var entryInfo = el("div");
-        entryInfo.appendChild(el("h3", "", "全部公开原创仓库"));
-        entryInfo.appendChild(el("p", "", "访问 https://github.com/" + OWNER + "?tab=repositories&type=source 查看全部公开非 Fork 仓库。"));
-        entry.appendChild(entryInfo);
-        list.appendChild(entry);
-      }
-
       fetch("https://api.github.com/users/" + OWNER + "/repos?type=owner&per_page=100&sort=updated", {
         headers: { "Accept": "application/vnd.github+json" }
       })
@@ -420,8 +325,6 @@
           var ownPublic = data.filter(function (r) {
             return !r.fork && !r.private && r.owner && r.owner.login.toLowerCase() === OWNER && r.name !== OWNER + ".github.io";
           });
-          var active = ownPublic.filter(function (r) { return !r.archived; });
-          var archived = ownPublic.filter(function (r) { return r.archived; });
 
           var langs = [];
           var totalStars = 0;
@@ -436,14 +339,13 @@
           var starCountEl = document.getElementById("star-count");
           var syncEl = document.getElementById("sync-status");
 
-          if (activeCountEl) activeCountEl.textContent = String(active.length);
+          if (activeCountEl) activeCountEl.textContent = String(ownPublic.length);
           if (langCountEl) langCountEl.textContent = String(langs.length);
           if (langSummaryEl && langs.length > 0) langSummaryEl.textContent = "涵盖 " + langs.join("、") + "。";
           if (starCountEl) starCountEl.textContent = String(totalStars);
           if (syncEl) syncEl.textContent = "github.com/" + OWNER + " · 已实时同步公开原创项目（排除 Fork 与参与仓库）";
 
-          renderActiveCards(active);
-          renderArchivedList(archived);
+          renderCards(ownPublic);
         })
         .catch(function () {
           // Keep static fallback cards when GitHub API is unavailable or rate-limited.
